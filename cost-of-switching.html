@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>Claude costs and vendor lock-in: When to move to production | Odet Maimoni</title>
+<link rel="canonical" href="https://odetma.github.io/cost-of-switching.html">
+<meta name="description" content="Five signs a Claude prototype belongs on infrastructure your team controls, and where to move shared prompts, Artifacts and dashboards.">
+<meta name="author" content="Odet Maimoni">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude costs and vendor lock-in: When to move to production">
+<meta name="twitter:description" content="Five signs a Claude prototype belongs on infrastructure your team controls, and where to move shared prompts, Artifacts and dashboards.">
+<meta name="twitter:image" content="https://odetma.github.io/odet.jpg">
+<meta name="twitter:image:alt" content="Odet Maimoni">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://odetma.github.io/cost-of-switching.html">
+<meta property="og:site_name" content="Odet Maimoni">
+<meta property="og:title" content="Claude costs and vendor lock-in: When to move to production">
+<meta property="og:description" content="Five signs a Claude prototype belongs on infrastructure your team controls, and where to move shared prompts, Artifacts and dashboards.">
+<meta property="og:image" content="https://odetma.github.io/odet.jpg">
+<meta property="og:image:alt" content="Odet Maimoni">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://odetma.github.io/#website","name":"Odet Maimoni","url":"https://odetma.github.io/","publisher":{"@id":"https://odetma.github.io/#odet"},"inLanguage":"en"},{"@type":"Person","@id":"https://odetma.github.io/#odet","name":"Odet Maimoni","url":"https://odetma.github.io/#about","jobTitle":"Senior Decision Scientist","image":"https://odetma.github.io/odet.jpg","sameAs":["https://www.linkedin.com/in/odet-maimoni-bi/","https://github.com/odetma","https://www.youtube.com/channel/UCQJGtq3tlrK_c2JCAxGuVzg"]},{"@type":"WebPage","@id":"https://odetma.github.io/cost-of-switching.html","url":"https://odetma.github.io/cost-of-switching.html","name":"Claude costs and vendor lock-in: When to move to production","description":"Five signs a Claude prototype belongs on infrastructure your team controls, and where to move shared prompts, Artifacts and dashboards.","inLanguage":"en","isPartOf":{"@id":"https://odetma.github.io/#website"},"mainEntity":{"@id":"https://odetma.github.io/cost-of-switching.html#article"},"breadcrumb":{"@id":"https://odetma.github.io/cost-of-switching.html#breadcrumbs"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"What happens when Claude costs your team $10,000 a month?","description":"Five signs a Claude prototype belongs on infrastructure your team controls, and where to move shared prompts, Artifacts and dashboards.","inLanguage":"en","author":{"@id":"https://odetma.github.io/#odet"},"isBasedOn":["https://www.linkedin.com/posts/odet-maimoni-bi_%D7%9E%D7%94-%D7%AA%D7%A2%D7%A9%D7%95-%D7%91%D7%99%D7%95%D7%9D-%D7%A9%D7%90%D7%A0%D7%98%D7%A8%D7%95%D7%A4%D7%99%D7%A7-%D7%AA%D7%A9%D7%9C%D7%97-%D7%9C%D7%9B%D7%9D-%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA-%D7%A9%D7%9C-share-7533414923117391872-9GCN"],"mainEntityOfPage":{"@id":"https://odetma.github.io/cost-of-switching.html"},"@id":"https://odetma.github.io/cost-of-switching.html#article","url":"https://odetma.github.io/cost-of-switching.html","image":"https://odetma.github.io/odet.jpg"},{"@type":"BreadcrumbList","@id":"https://odetma.github.io/cost-of-switching.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://odetma.github.io/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://odetma.github.io/#insights"},{"@type":"ListItem","position":3,"name":"What happens when Claude costs your team $10,000 a month?","item":"https://odetma.github.io/cost-of-switching.html"}]}]}</script><link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:#152c32;background:#fffefa;font:16px/1.55 "Segoe UI",Arial,sans-serif;--ink:#152c32;--green:#086b60;--line:#dbe4df;--paper:#fffefa}a,button{color:inherit;cursor:pointer;text-decoration:none}button,input{font:inherit}button{background:none;border:0;padding:0}a:hover,button:hover{color:var(--green)}:focus-visible{outline:3px solid #e78c73;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1}p{color:#485e61}.wrap{width:min(1160px,88%);margin:auto}header{border-bottom:1px solid var(--line)}header .wrap,.brand,nav,.actions,.row,.eyebrow,.meta,.cta,.arrow,.filters,footer .wrap{display:flex;align-items:center}header .wrap{height:82px;justify-content:space-between;gap:24px}.brand{font-size:22px;letter-spacing:-.95px;font-weight:750;gap:11px;white-space:nowrap}.brand img{width:47px;height:47px;border-radius:50%;object-fit:cover;background:#d9f3ed}nav{gap:34px;font-size:15px;font-weight:550;margin-left:auto;margin-right:20px}.actions{gap:23px}.actions button{display:grid;place-items:center}.cta{display:inline-flex;justify-content:center;font-weight:600;gap:14px;font-size:15px;border-radius:9px;padding:14px 22px;line-height:1.4;background:#096b60;color:white;transition:.18s}.cta:hover{background:#124a45;color:white;transform:translateY(-2px)}header .cta{padding:12px 18px;font-size:14px}.cta svg,.arrow svg{width:18px;height:18px}.arrow{gap:9px;font-size:15px;font-weight:650}.hero{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;min-height:510px;padding:56px 0 61px}.eyebrow,.meta,.kicker{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}.eyebrow{gap:10px}.eyebrow:before{content:"";height:2px;width:25px;background:currentColor}.hero h1{font-family:Arial,sans-serif;font-size:clamp(70px,7.1vw,102px);letter-spacing:-.079em;margin:22px 0 19px;line-height:.98}.hero h1 em{display:inline-block;color:var(--green);font:italic 1.11em/.98 Georgia,serif;letter-spacing:-.07em;position:relative}.swash{position:absolute;width:102%;left:0;bottom:-9px}.hero p{font-size:19px;max-width:510px;margin:27px 0 27px;line-height:1.55}.hero p strong{color:var(--ink);font-weight:650}.row{gap:27px;flex-wrap:wrap}.portrait{position:relative;width:min(100%,470px);aspect-ratio:1.13;justify-self:center;isolation:isolate}.photo{position:absolute;width:83%;top:3%;left:8.5%;mix-blend-mode:multiply}.orbit{width:100%;position:absolute;inset:0;height:100%;z-index:-1}.tag{position:absolute;border:1px solid #dce6e0;border-radius:14px;box-shadow:0 10px 23px #1e494414,0 2px 4px #24363107;background:white;display:grid;place-items:center}.tag.chart{bottom:13%;left:3%;width:22%;transform:rotate(-7deg);padding:3%}.tag.code{top:19%;right:4%;width:15%;aspect-ratio:1;transform:rotate(9deg);font:bold clamp(19px,2.2vw,31px) Consolas,monospace;color:#086b60}.band{background:#f2f7f4;border-block:1px solid #e0eae5}section.block{padding:64px 0}.band.block{padding-top:46px}.head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:27px}h2{font-size:clamp(32px,3.3vw,46px);letter-spacing:-.055em}.head .arrow{color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}.card{background:white;border:1px solid #d9e3df;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:.2s;box-shadow:0 3px 7px #22372c04}.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #11352c0e}.art{width:100%;display:block}.copy{padding:22px 23px 24px;display:flex;flex-direction:column;gap:12px;flex:1}.meta{letter-spacing:1px;gap:9px;font-size:11px}.meta span{color:#607372;font-weight:400;letter-spacing:0;text-transform:none;font:13px 'Segoe UI',sans-serif}.card h3{font-size:23px;letter-spacing:-.035em;line-height:1.22}.card p{font-size:15px;flex:1}.card .arrow{color:var(--green);padding-top:6px;font-size:14px}.filters{gap:10px;flex-wrap:wrap;margin-bottom:22px}.filters button{padding:7px 14px;border:1px solid #baccc6;border-radius:24px;font-size:14px}.filters .active{background:var(--ink);color:white}.story{padding:25px 0;display:grid;grid-template-columns:150px 1fr 35%;gap:22px;border-top:1px solid var(--line);align-items:center;text-align:left;width:100%}.story h3{font:normal 29px/1.2 Georgia,serif;letter-spacing:-.035em}.story p{font-size:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.tile{border-radius:20px;background:#deefeb;padding:37px;display:flex;align-items:flex-start;flex-direction:column;gap:17px}.tile+.tile{background:#fbe8df}.tile p{flex:1}.tile h2{font-size:32px}.bio{display:grid;grid-template-columns:1fr 1.2fr;gap:8%;align-items:center}.bio p{font-size:18px;margin-bottom:16px}.bio h2{font-size:46px}.contact{background:#123d3c;color:white;padding:55px 0}.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact p{color:#d0e6e1;margin-top:12px}.contact .cta{background:#cdf1e6;color:#10443b;flex:none}footer .wrap{justify-content:space-between;padding:30px 0;gap:25px;flex-wrap:wrap}footer .row{font-size:14px}dialog{width:min(690px,94%);padding:0;max-height:88dvh;color:inherit;border:none;border-radius:20px;background:var(--paper)}dialog::backdrop{background:#08292888;backdrop-filter:blur(4px)}.inside{padding:0 34px 34px}.closebar{padding:14px 20px;text-align:right;position:sticky;top:0;background:var(--paper);z-index:1}.closebar button{font:28px/1 Arial}dialog h2{margin:14px 0 20px;font-size:34px}dialog h3{margin:24px 0 10px}dialog li{margin:10px 0}dialog .row{margin-top:24px}dialog .art{border-radius:12px;max-height:190px;margin-top:18px}dialog input{width:100%;padding:13px;border-radius:8px;border:1px solid #90afa9}.result{display:block;border-bottom:1px solid var(--line);width:100%;text-align:left;padding:16px 2px;font-weight:600}.result small{display:block;color:var(--green)}body:has(dialog[open]){overflow:hidden}[hidden],#menu{display:none}
+@media(max-width:970px){nav{gap:17px;margin:0}.wrap{width:92%}.hero{min-height:430px}.hero h1{font-size:7.6vw}.hero p{font-size:17px}.grid{gap:13px}.copy{padding:17px}.card h3{font-size:20px}.story{grid-template-columns:120px 1fr}.story p{grid-column:2}.actions{gap:15px}}
+@media(max-width:800px){#menu{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;position:absolute;top:70px;background:var(--paper);z-index:4;left:0;width:100%;padding:25px;border-bottom:1px solid var(--line)}header .wrap{height:70px}.hero{grid-template-columns:1fr;padding:40px 0 26px}.portrait{width:min(88%,350px);margin:24px auto 0}.hero h1{font-size:clamp(55px,13vw,88px)}.hero p{margin:23px 0}.wrap{width:89%}.grid,.split,.bio{grid-template-columns:1fr;gap:20px}.grid{max-width:520px;margin:auto}.story{display:block}.story h3{margin:10px 0;font-size:25px}.head{align-items:flex-start;flex-wrap:wrap}.head .arrow{font-size:14px}.contact .wrap{align-items:flex-start;flex-direction:column}.tile{padding:26px}.bio h2{font-size:36px}section.block,.band.block{padding:36px 0}.tag.code{font-size:21px}.row{gap:18px}.actions .cta{display:none}.brand{font-size:19px}.brand img{width:41px;height:41px}.eyebrow{font-size:11px}.inside{padding:0 20px 25px}.hero .cta{padding:12px 15px}.hero .arrow,.hero .cta{font-size:14px}.copy{padding:22px}.card h3{font-size:23px}.head h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+*{font-family:'Segoe UI',Arial,sans-serif!important;font-style:normal!important}
+.hero h1,.hero h1 em{letter-spacing:-.055em;font-weight:700}
+.hero h1 em{font-size:1em}
+.story h3,h2,h3,.inside h2{font-weight:600;letter-spacing:-.025em}
+.kicker,.meta,.eyebrow{letter-spacing:.04em;text-transform:none;font-weight:600}
+.inside article p,.inside li{line-height:1.65;margin-bottom:14px}
+.inside article h3{margin:22px 0 8px}
+.check{background:#e3f4ee;padding:16px;border-radius:12px}
+.tile ul{padding-left:20px;line-height:1.6;margin-bottom:22px}
+.tile li+li{margin-top:8px}
+.tile li a{text-decoration:underline;text-underline-offset:3px}
+
+.reader .shot{display:block;margin:24px auto;text-align:center;font-size:15px}.shot img{display:block;max-width:100%;height:auto;margin:0 auto 10px;border:1px solid #cbdcd8;border-radius:8px}.reader .demo,.reader .flowmap{display:block;padding:18px 22px;border-radius:14px;background:#fbe8df;font-size:16px}.reader .flowmap{background:#e6f3ef;text-align:center;font-weight:600}.flowmap b{display:block;color:#086458}.reader .snippet{display:block;padding:18px;background:#143b39;color:#effffc;border-radius:12px;white-space:pre-wrap;font-size:16px;line-height:1.6;user-select:all}
+.reader article p a{color:#086458;text-decoration:underline;text-underline-offset:3px}
+.reader .jump{display:inline-block;font-size:15px;font-weight:600;margin-right:12px}
+.reader{max-width:760px;margin:0 auto;padding:48px 24px 84px;overflow-wrap:anywhere}
+.reader h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;margin:22px 0}
+.reader h2{font-size:clamp(24px,3vw,31px);margin:40px 0 16px;scroll-margin-top:100px}
+.reader p{font-size:18px;line-height:1.75;margin:16px 0}
+.reader .lead{font-size:21px;line-height:1.5}
+.reader aside{background:#e6f3ef;padding:22px 26px;border-radius:16px;margin:32px 0}
+.reader aside a,.sources a{display:block;color:var(--green);padding:6px 0}
+.reader a:hover,.tile a:hover{text-decoration:underline}
+.reader code{background:#edf3ef;padding:2px 6px;box-decoration-break:clone}
+.sources{border-top:1px solid var(--line);margin-top:42px;padding-top:18px}
+.topics{display:flex;flex-wrap:wrap;gap:7px}
+.topics span{padding:5px 10px;border-radius:8px;background:#ffffffad;font-size:14px}
+.tile p{flex:initial}.tile>.arrow{margin-top:auto}
+a.story,a.card{color:inherit;text-decoration:none}
+.story:hover h3{color:var(--green)}
+#cards .card[hidden]{display:none}
+.result{display:block}
+
+.essay .criteria{padding-left:1.6em;font-size:18px;line-height:1.65}.criteria li{padding:6px 0 6px 6px}.criteria li::marker{color:#086458;font-weight:700}.reader.essay{max-width:774px;padding-top:36px}.essay h1{font-size:clamp(32px,4vw,48px);line-height:1.1;text-wrap:balance}.essay h2{font-size:clamp(24px,3vw,30px);margin-top:42px}.essay .byline{display:flex;gap:12px;align-items:center;margin:22px 0 32px;padding-bottom:22px;border-bottom:1px solid #ceded9;color:#45615d;font-size:15px}.byline img{border-radius:50%}.essay p{line-height:1.7;margin:16px 0}.essay .opening{font-size:22px;line-height:1.5}.essay section:last-of-type p:last-child{padding:18px 22px;background:#e3f3ef;border-radius:12px;font-weight:600}.essay .sources{margin:32px 0}.essay .sources h2{font-size:22px;margin-top:8px}.essay .sources p{font-size:16px;margin:6px 0}.essay .sources a,.essay .byline a{color:#066559;text-decoration:underline;text-underline-offset:3px}.essay .meta{display:flex;justify-content:space-between;align-items:center}.essay aside a{font-size:19px;font-weight:600}
+@media(max-width:600px){.reader.essay{padding:22px 18px}.essay p{font-size:17px}.essay .opening{font-size:20px}}
+.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:fixed;top:8px;left:8px;background:white;padding:14px;z-index:100}#all[hidden]{display:none}#guideHeading{font-size:clamp(26px,3.2vw,42px)}.photo,figure img{height:auto}</style><noscript><style>#all,#search,#menu,#privacy{display:none!important}header{position:static}header .wrap{flex-wrap:wrap;height:auto;padding:12px 0}header #nav{display:flex;flex-wrap:wrap;order:3;width:100%;gap:12px}</style></noscript></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol></svg>
+<header><div class="wrap"><a class="brand" href="./#top"><img width="160" height="160" src="logo.png" alt="">Odet Maimoni</a>
+<nav id="nav"><a href="./#guides">Guides</a><a href="./#insights">Insights</a><a href="./#projects">Projects</a><a href="./#about">About</a></nav>
+<div class="actions"><button aria-label="Search guides and insights" id="search"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><a class="cta" href="./#contact">Work with me <span aria-hidden="true">↗</span></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu"><svg width="24" height="24" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></div></header>
+<main id="main" class="reader essay"><article><div class="meta"><a class="arrow" href="./#insights">← Insights</a><span>AI costs</span></div><h1>What happens when Claude costs your team $10,000 a month?</h1><div class="byline"><img width="48" height="48" src="odet.jpg" alt=""><div><a href="./#about" rel="author">Odet Maimoni</a> · 2 min read<br>Originally on LinkedIn · Dec 1, 2026</div></div><section><p class="opening">What would you do if Anthropic sent you a $10,000 invoice for your team’s Claude usage next month?</p><p>And yes, this is coming from someone who finds a way to squeeze Claude into practically every corner of her work.</p><p>A comment on my post about the future of data teams took some of the wind out of my sails. We’d been talking about everything these tools could do. Then someone brought up what it costs the companies behind them to keep them running.</p></section><section><h2>The expensive part of getting hooked</h2><p>Think about the economics of running models at that scale. Even enormous revenues don’t tell you whether today’s prices will cover tomorrow’s operating costs. I wouldn’t build a department’s budget on the assumption that they will.</p><p>The $10,000 is hypothetical. The dependency is already here.</p><p>I’ve seen dashboards presented straight from the Claude Artifacts window in management meetings and at all-hands, as if that window were a perfectly reasonable production environment.</p><p>Now imagine the company decides it would be cheaper to switch to Codex or Copilot. Fine. Who’s moving all those dashboards? And everything else we’ve quietly started running out of Claude?</p><p>That’s the dealer’s business model I worry about. Make it cheap enough to get everyone hooked. By the time the real bill arrives, your team can’t get through the week without it.</p></section><section><h2>Five signs it’s time to move to production</h2><p>I’d make this a team rule. The moment <strong>any one</strong> of these is true, start moving the work onto infrastructure the organization controls.</p><ol class="criteria"><li>Several employees or departments depend on it every day.</li><li>It runs automatically on a recurring schedule.</li><li>It influences business decisions.</li><li>It has replaced an existing manual process.</li><li>A few days of downtime would hurt the business.</li></ol><p>Take that dashboard in the management meeting. Even if one person opens it once a month, the minute it informs a business decision, it meets condition three. That’s enough.</p></section><section><h2>What goes where</h2><p><strong>Shared skills and prompts</strong> go into the organization’s GitHub repository, where the team can maintain them together.</p><p><strong>Artifacts people use in their day-to-day work</strong> move into a system where they can run independently of the Claude interface.</p><p><strong>Dashboards</strong> go into the organization’s BI platform.</p><p>I’m going to keep using Claude. I’d just rather have the exit plan ready before the dealer decides it’s time to send a five-figure invoice.</p></section><div class="sources"><h2>Originally on LinkedIn</h2><p>This essay is adapted from a post I wrote in Hebrew.</p><a href="https://www.linkedin.com/posts/odet-maimoni-bi_%D7%9E%D7%94-%D7%AA%D7%A2%D7%A9%D7%95-%D7%91%D7%99%D7%95%D7%9D-%D7%A9%D7%90%D7%A0%D7%98%D7%A8%D7%95%D7%A4%D7%99%D7%A7-%D7%AA%D7%A9%D7%9C%D7%97-%D7%9C%D7%9B%D7%9D-%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA-%D7%A9%D7%9C-share-7533414923117391872-9GCN">Read the original post on LinkedIn in Hebrew ↗</a></div></article><aside><strong>Read next</strong><a href="who-defines-revenue.html">You got rid of your BI tool. Who defines revenue now? →</a></aside><a class="arrow" href="./#insights">← All insights</a></main>
+<footer><div class="wrap"><div class="brand"><img width="160" height="160" src="logo.png" alt="">Odet Maimoni</div><div class="row"><a href="https://www.youtube.com/channel/UCQJGtq3tlrK_c2JCAxGuVzg">YouTube ↗</a><a href="https://github.com/odetma">GitHub ↗</a><a href="https://www.linkedin.com/in/odet-maimoni-bi/">LinkedIn ↗</a><button id="privacy">Privacy</button></div></div></footer>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="closebar"><button aria-label="Close" id="close">×</button></div><div class="inside" id="inside"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), link='<svg><use href="#arr"/></svg>';
+const panel=$('#panel');
+function openPanel(k,t,b){$('#inside').innerHTML='<div class="kicker">'+k+'</div><h2 id="panelTitle">'+t+'</h2>'+b;if(!panel.open)panel.showModal();panel.scrollTop=0;$('#close').focus()}
+$('#close').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel)panel.close()};
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));$('#nav').onclick=()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
+$('#privacy').onclick=()=>openPanel('Odet Maimoni','Privacy','<p>This site is hosted on GitHub Pages. If you opt in, Google Analytics uses cookies to measure visits, referral sources, reading progress and YouTube clicks. Change your choice under Analytics settings in the footer. Your preference is stored in this browser. GitHub processes requests to serve these pages. External links open third-party websites with their own privacy policies.</p>');
+document.querySelectorAll('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+const paths=["filtered-pdf.html","dynamic-slicers.html","wait-for-refresh.html","scheduled-pdf.html","drillthrough.html","who-defines-revenue.html","report-with-claude.html","cost-of-switching.html"],index=[["Power Automate","Export filtered Power BI reports to PDF","One sales report, two requests. Export a combined PDF for leadership or a separate file for each region."],["Power BI","Make one slicer control another","Switch between years, quarters and months with field parameters."],["Power Automate","Wait for a Power BI refresh","Check a timestamp before the next step in your flow runs."],["Power Automate","Schedule PDF exports to OneDrive or SharePoint","Apply bookmarks, check row-level security (RLS) and set a recurring schedule."],["Power BI","When should you use drillthrough?","Compare a drillthrough button with a detail table beside the chart."],["AI & BI","You got rid of your BI tool. Who defines revenue now?","Sales, Finance and Operations bring three AI-generated dashboards to the same meeting. Guess how many revenue figures they have."],["Hands-on","I built a Power BI report without touching the canvas","Claude Code spent ten minutes building and fixing a support report. I got half a day back."],["AI costs","What happens when Claude costs your team $10,000 a month?","Five signs it’s time to move a Claude prototype into your organization’s infrastructure. One is enough."]]
+$('#search').onclick=()=>{openPanel('Odet Maimoni','Search guides and insights','<input type="search" aria-label="Search" placeholder="Try PDF, slicers or AI"><div id="results"></div>');let field=$('input');field.oninput=()=>{$('#results').innerHTML=index.map((x,i)=>x.join(' ').toLowerCase().includes(field.value.toLowerCase().trim())?'<a class="result" href="'+paths[i]+'">'+x[1]+'</a>':'').join('')||'No matches'};field.oninput();field.focus()}
+if($('#all')){
+let expanded=false
+function draw(n=0){document.querySelectorAll('#cards .card').forEach((a,i)=>a.hidden=expanded?(n!==0&&a.dataset.group!==['','Power Automate','Power BI'][n]):i>2);document.querySelectorAll('.filters button').forEach((b,k)=>{b.classList.toggle('active',n===k);b.setAttribute('aria-pressed',n===k)})}
+draw();$('#all').onclick=()=>{expanded=!expanded;$('.filters').hidden=!expanded;$('#guideHeading').textContent=expanded?'All guides':'Featured guides';$('#all').innerHTML=(expanded?'Show featured':'View all 5 guides')+' '+link;draw()};
+document.querySelectorAll('.filters button').forEach((b,k)=>b.onclick=()=>draw(k));
+}</script><script>(() => {
+  const id = 'G-0XYNVPQSSD', canonical = document.querySelector('link[rel=canonical]').href
+  const test = false
+  if (!test && (!id || location.origin !== new URL(canonical).origin)) return
+  const key = 'om-analytics-v1', type = 'insight'
+  const config = document.createElement('button')
+  config.textContent = 'Analytics settings'
+  document.querySelector('#privacy').after(config)
+  const panel = document.createElement('aside')
+  panel.setAttribute('aria-label','Analytics preferences')
+  panel.style.cssText = 'position:fixed;bottom:12px;right:12px;max-width:min(410px,calc(100vw - 24px));box-sizing:border-box;background:white;color:#143237;padding:18px;box-shadow:0 3px 30px #1233;border:1px solid #b9dcd4;border-radius:14px;z-index:999;font:16px/1.45 system-ui'
+  panel.innerHTML = '<strong>Optional analytics</strong><p>May I use Google Analytics cookies to measure visits, referral sources, reading progress and clicks to YouTube? You can change this in the footer.</p><button>Allow</button> <button>Decline</button>'
+  for (const b of panel.querySelectorAll('button')) b.style.cssText='background:#075e54;color:white;padding:10px 18px;border-radius:8px;border:0;font:inherit;cursor:pointer'
+  document.body.append(panel)
+  let choice, active = false
+  try {choice = localStorage.getItem(key)} catch {}
+  config.onclick = () => {panel.hidden=false;panel.querySelector('button').focus()}
+  function choose(yes) {
+    panel.hidden = true
+    try {localStorage.setItem(key,yes?'yes':'no')} catch {}
+    if (yes) start()
+    else if (active) {
+      active=false
+      window['ga-disable-'+id]=true
+      for (const c of document.cookie.split(';')) {
+        const name=c.trim().split('=')[0]
+        if (/^_ga($|_)/.test(name)) document.cookie=name+'=; Max-Age=0; Path=/'
+      }
+      location.reload()
+    }
+  }
+  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(i===0))
+  if (choice==='yes'||choice==='no') panel.hidden=true
+  if (choice==='yes') start()
+  function start(){
+    if(active) return
+    active=true
+    const ref=document.referrer ? new URL(document.referrer).origin : ''
+    const host=ref?new URL(ref).hostname:''
+    const ai=['chatgpt.com','chat.openai.com','claude.ai','perplexity.ai','gemini.google.com','copilot.microsoft.com']
+    const source=ai.find(d=>host===d||host.endsWith('.'+d))
+    if(source) try {sessionStorage.setItem('om-ai',source)} catch {}
+    let entry=source||'unknown'
+    if(ref===location.origin) try {entry=sessionStorage.getItem('om-ai')||'unknown'} catch {}
+    window.dataLayer=window.dataLayer||[]
+    function tag(){window.dataLayer.push(arguments)}
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+    tag('js',new Date())
+    tag('config',id,{send_page_view:false,page_location:canonical,page_referrer:ref,cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false})
+    if(!test){
+      const script=document.createElement('script')
+      script.async=true
+      script.src='https://www.googletagmanager.com/gtag/js?id='+id
+      document.head.append(script)
+    }
+    function track(name,params={}) {
+      if(active) tag('event',name,{content_type:type,content_slug:'cost-of-switching',ai_source:entry,...params})
+    }
+    track('page_view')
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[href]')
+      if(!a)return
+      const u=new URL(a.href)
+      if(!/^(www\.|m\.)?(youtube\.com|youtu\.be)$/.test(u.hostname))return
+      const video=u.searchParams.get('v')||(u.hostname==='youtu.be'?u.pathname.slice(1):'')
+      track('youtube_click',{video_id:/^[\w-]{11}$/.test(video)?video:'channel',link_area:a.closest('footer')?'footer':'body'})
+    })
+    const article=document.querySelector('article')
+    if(!article || type==='home')return
+    let seconds=0,depth=0
+    const timer=setInterval(()=>{
+      if(document.hidden||!active)return
+      seconds++
+      const r=article.getBoundingClientRect()
+      depth=Math.max(depth,(innerHeight-r.top)/r.height)
+      if(seconds>=30&&depth>=.75){track('engaged_read');clearInterval(timer)}
+    },1000)
+  }
+})()
+
+</script></body></html>
