@@ -1,0 +1,78 @@
+name: January 2027 publishing
+on:
+  schedule:
+    # UTC 07:00 = 09:00 in Israel in January. Retries also catch missed runs.
+    - cron: '0 7 6,13,20,27 1 *'
+    - cron: '37 7,13 6,7,13,14,20,21,27,28 1 *'
+  workflow_dispatch:
+
+concurrency:
+  group: january-2027-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check all four boundaries without publishing
+        env:
+          CONTENT_KEY: ${{ secrets.JAN_2027_CONTENT }}
+        run: |
+          node .github/january/publish.cjs
+          test -z "$(git status --porcelain)"
+  publish:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: due
+        name: Prepare due content only
+        env:
+          CONTENT_KEY: ${{ secrets.JAN_2027_CONTENT }}
+        run: node .github/january/publish.cjs
+      - name: Commit, request a Pages build and verify delivery
+        if: steps.due.outputs.check != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGE: ${{ steps.due.outputs.check }}
+        run: |
+          set -euo pipefail
+          git add -- '*.html' '*.jpg' sitemap.xml
+          live() {
+            local base="https://odetma.github.io" stamp="$(date +%s)"
+            curl -fsSL --max-time 15 "$base/$PAGE?v=$stamp" -o "$RUNNER_TEMP/article" &&
+            grep -Fq "rel=\"canonical\" href=\"$base/$PAGE\"" "$RUNNER_TEMP/article" &&
+            curl -fsSL --max-time 15 "$base/?v=$stamp" -o "$RUNNER_TEMP/home" &&
+            grep -Fq "href=\"$PAGE\"" "$RUNNER_TEMP/home" &&
+            curl -fsSL --max-time 15 "$base/sitemap.xml?v=$stamp" -o "$RUNNER_TEMP/sitemap" &&
+            grep -Fq "<loc>$base/$PAGE</loc>" "$RUNNER_TEMP/sitemap"
+          }
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish due January content through $PAGE"
+            git push origin HEAD:main
+          elif live; then
+            echo "Already published and verified"
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in {1..24}; do
+            sleep 15
+            if live; then echo "Verified $PAGE, homepage and sitemap"; exit 0; fi
+          done
+          echo "::error::Pages delivery not yet confirmed"
+          exit 1
+
