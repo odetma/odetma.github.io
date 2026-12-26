@@ -143,7 +143,8 @@ document.querySelectorAll('.filters button').forEach((b,k)=>b.onclick=()=>draw(k
     function tag(){window.dataLayer.push(arguments)}
     tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
     tag('js',new Date())
-    tag('config',id,{send_page_view:false,page_location:canonical,page_referrer:ref,cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false})
+    const page={content_type:type,content_slug:'filtered-pdf',ai_source:entry}
+    tag('config',id,{...page,send_page_view:true,page_location:canonical,page_referrer:ref,cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false})
     if(!test){
       const script=document.createElement('script')
       script.async=true
@@ -151,9 +152,8 @@ document.querySelectorAll('.filters button').forEach((b,k)=>b.onclick=()=>draw(k
       document.head.append(script)
     }
     function track(name,params={}) {
-      if(active) tag('event',name,{content_type:type,content_slug:'filtered-pdf',ai_source:entry,...params})
+      if(active) tag('event',name,{...page,...params})
     }
-    track('page_view')
     document.addEventListener('click',e=>{
       const a=e.target.closest('a[href]')
       if(!a)return
