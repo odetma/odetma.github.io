@@ -18,6 +18,7 @@ function decode(date){
  cipher.setAAD(Buffer.from(date))
  const x=JSON.parse(Buffer.concat([cipher.update(data.subarray(12,-16)),cipher.final()]))
  assert(x.date===date&&/^[a-z-]+\.html$/.test(x.file))
+ x.page=require('./video.cjs').correctPage(x.page)
  return x
 }
 function card(x){
