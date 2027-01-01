@@ -62,6 +62,9 @@ function build(time){
   pathsList.unshift(x.file);index.unshift([x.tag,x.title,x.deck])
   assert(x.page.includes('rel="canonical" href="'+root+x.file+'"')&&!x.page.includes('noindex')&&x.page.includes('G-0XYNVPQSSD'))
   assert(JSON.parse(x.page.match(graph)[1]))
+  const urls=Array.from(get('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
+  assert(urls.includes(root+x.file) && new Set(urls).size===urls.length)
+  files.set('sitemap.txt',urls.join('\n')+'\n')
   files.set(x.file,x.page)
   pages.push(x.file)
   for(const p of pages){

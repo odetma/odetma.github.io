@@ -49,7 +49,7 @@ jobs:
           PAGE: ${{ steps.due.outputs.check }}
         run: |
           set -euo pipefail
-          git add -- '*.html' '*.jpg' sitemap.xml
+          git add -- '*.html' '*.jpg' sitemap.xml sitemap.txt
           live() {
             local base="https://odetma.github.io" stamp="$(date +%s)"
             curl -fsSL --max-time 15 "$base/$PAGE?v=$stamp" -o "$RUNNER_TEMP/article" &&
@@ -57,7 +57,9 @@ jobs:
             curl -fsSL --max-time 15 "$base/?v=$stamp" -o "$RUNNER_TEMP/home" &&
             grep -Fq "href=\"$PAGE\"" "$RUNNER_TEMP/home" &&
             curl -fsSL --max-time 15 "$base/sitemap.xml?v=$stamp" -o "$RUNNER_TEMP/sitemap" &&
-            grep -Fq "<loc>$base/$PAGE</loc>" "$RUNNER_TEMP/sitemap"
+            grep -Fq "<loc>$base/$PAGE</loc>" "$RUNNER_TEMP/sitemap" &&
+            curl -fsSL --max-time 15 "$base/sitemap.txt?v=$stamp" -o "$RUNNER_TEMP/sitemap.txt" &&
+            grep -Fxq "$base/$PAGE" "$RUNNER_TEMP/sitemap.txt"
           }
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
